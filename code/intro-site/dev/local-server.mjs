@@ -3,11 +3,13 @@
 // 上游用固定回放的假云端客户端，因此这里能验的是页面接线、SSE 分帧、增量渲染和错误文案，
 // 不能验真实云端回答（那必须在部署后的站点上做）。
 import { createServer } from "node:http";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { createRequestHandler } from "../functions/chat.mjs";
+import { createRequestHandler, APPLICATION_SCOPE, PINNED_MODEL_ID } from "../functions/chat.mjs";
+import { AGENT_NAME, ENVIRONMENT_NAME, PUBLIC_SYSTEM_PROMPT } from "../functions/system-prompt.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const WEB = join(ROOT, "dist");
@@ -29,14 +31,49 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 let lastFixturePrompt = "";
 
+const fixtureDefinitions = {
+  agents: {
+    name: AGENT_NAME,
+    model: PINNED_MODEL_ID,
+    system: PUBLIC_SYSTEM_PROMPT,
+    metadata: { app: "agenthub-intro-site", purpose: "public-faq" },
+  },
+  environments: { name: ENVIRONMENT_NAME, config: { type: "cloud" } },
+};
+function canonical(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
+  return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${canonical(value[key])}`).join(",")}}`;
+}
+const fingerprint = value => createHash("sha256").update(canonical(value)).digest("hex");
+
 // 假云端：Agent/Environment 一律「已存在」，避免本地跑动时创建任何真实资源。
 const fixtureCloud = {
   async findResources(kind) {
-    return kind === "agents" ? [{ id: "agent_fixture", version: 1 }] : [{ id: "env_fixture" }];
+    const definition = fixtureDefinitions[kind];
+    const base = {
+      ...definition,
+      archived_at: null,
+      metadata: {
+        ...definition.metadata,
+        qsites_scope: APPLICATION_SCOPE,
+        qsites_kind: kind,
+        qsites_config: fingerprint(definition),
+      },
+    };
+    return kind === "agents"
+      ? [{ ...base, id: "agent_fixture", type: "agent", version: 1 }]
+      : [{ ...base, id: "env_fixture", type: "environment" }];
   },
   async request(path, options = {}) {
     if (path === "/api/v1/cloud/models") return { data: [{ id: "fixture-model", enabled: true }] };
     if (path === "/api/v1/cloud/sessions") return { id: "sess_fixture" };
+    if (path === "/api/v1/cloud/sessions/sess_fixture/cancel") {
+      return { id: "sess_fixture", type: "session", status: "canceling" };
+    }
+    if (path === "/api/v1/cloud/sessions/sess_fixture/archive") {
+      return { id: "sess_fixture", type: "session", status: "archived", archived_at: new Date().toISOString() };
+    }
     if (path.endsWith("/events")) {
       lastFixturePrompt = options.body?.events?.[0]?.content?.[0]?.text ?? "";
       return { data: [] };
