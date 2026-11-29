@@ -10,7 +10,7 @@
     #/qa          Flow D 在线体验问答 · 4 屏
     #/onboard     Flow E 首登引导 · 4 屏
   SOURCE: 流程口径=《开发总览手册》§6.1/§4.1.1/§6.3-6.6/§7.2；数字口径=设计稿 §1 与 §12.3
-  NOTE: 页面流程与配置演示为智能模拟；公开问答由云端 Agent 实时生成，仅接触公开介绍内容，不含业务数据（设计稿 D5/D9 数据边界）
+  NOTE: 页面流程与配置演示为智能模拟；公开问答由云端 Agent 实时生成，仅接触公开介绍内容。请勿输入业务数据、账号密钥或个人敏感信息（设计稿 D5/D9 数据边界）
 -->
 <html lang="zh-CN" data-theme="dark">
 <head>
@@ -135,6 +135,7 @@ code,.mono{font-family:var(--mono); font-size:.88em}
 .btn-danger:hover{border-color:var(--err); background:rgba(255,92,108,.14)}
 html[data-theme="light"] .btn-danger{color:#B42336}
 .btn-sm{padding:7px 13px; font-size:13px; border-radius:var(--r-sm)}
+.nav-doc small{margin-left:4px; font-size:.78em; font-weight:500; color:var(--text-2)}
 .file-upload{position:relative;overflow:hidden}
 .file-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .file-upload:focus-within{outline:2px solid var(--glow);outline-offset:3px}
@@ -717,7 +718,8 @@ footer .legal{margin-top:var(--sp-6); padding-top:var(--sp-4); border-top:1px so
 .confirm-card .diff .add{background:rgba(62,207,142,.08); color:#B8F0D2}
 .confirm-card .btns{display:flex; gap:9px; flex-wrap:wrap}
 .confirm-card .decided{font-size:13px; color:var(--text-2); padding:10px 12px; border-radius:var(--r-sm); background:var(--bg-container); border:1px solid var(--border-2)}
-.cite{display:inline-flex; align-items:center; gap:5px; padding:2px 8px; border-radius:var(--r-pill); font-size:11.5px; background:rgba(76,141,255,.12); border:1px solid rgba(76,141,255,.3); color:#BFD8FF; vertical-align:2px; cursor:pointer}
+.cite{display:inline-flex; align-items:center; gap:5px; padding:2px 8px; border-radius:var(--r-pill); font:inherit; font-size:11.5px; background:rgba(76,141,255,.12); border:1px solid rgba(76,141,255,.3); color:#BFD8FF; vertical-align:2px; cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .src-list{display:grid; gap:10px}
 .src{padding:12px; border-radius:var(--r-md); border:1px solid var(--border-2); background:var(--bg-sunken)}
 .src .hd{display:flex; gap:9px; align-items:center; margin-bottom:7px; flex-wrap:wrap}
@@ -836,6 +838,38 @@ html[data-theme="light"] .confirm-card .diff .del{color:#9F2433}
 html[data-theme="light"] .confirm-card .diff .add{color:#116846}
 html[data-theme="light"] .cite{color:#245CB7}
 
+/* ============================================================
+   视觉与交互收敛：保留科技感，把强调留给标题、主操作和真实状态
+   ============================================================ */
+.hero h1 .title-outline{display:none}
+.hero h1 .title-fill{position:relative;inset:auto;display:block;clip-path:none;filter:none}
+.title-lit .hero h1 .title-fill{animation:heroTitleIn .68s cubic-bezier(.2,.75,.2,1) both}
+.title-lit .hero h1 .title-line:nth-child(2) .title-fill{animation-delay:.08s}
+.title-lit .hero h1 .title-line:nth-child(3) .title-fill{animation-delay:.16s}
+@keyframes heroTitleIn{from{opacity:0;transform:translateY(12px);filter:blur(7px)}to{opacity:1;transform:none;filter:drop-shadow(0 0 18px rgba(49,225,196,.16))}}
+.hero-stage{box-shadow:0 28px 80px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.04)}
+.metric-group{box-shadow:none}
+.docs-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:6px 0 2px}
+.docs-hero p{max-width:62ch;color:var(--text-2);font-size:14.5px;line-height:1.75}
+.docs-hero .btn{min-height:46px}
+.doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.doc-card{display:grid;gap:7px;padding:16px;border:1px solid var(--border-2);border-radius:var(--r-md);background:var(--bg-sunken);transition:border-color .18s,background .18s,transform .18s}
+.doc-card:hover{border-color:var(--glow-line);background:var(--bg-elevated);transform:translateY(-2px)}
+.doc-card b{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.doc-card b span{color:var(--glow);font-family:var(--mono);font-size:12px}
+.doc-card small{color:var(--text-3);font-size:12.5px;line-height:1.6}
+.system-entry{display:grid;gap:14px;padding:4px 0 2px}
+.system-address{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--border-2);border-radius:var(--r-md);background:var(--bg-sunken)}
+.system-address code{font-size:15px;color:var(--text);overflow-wrap:anywhere}
+.copy-status{min-height:20px;font-size:12.5px;color:var(--glow)}
+.exit-panel .terminal-cta{flex-wrap:wrap}
+.mobile-actions{display:none}
+.chip-boundary{border-color:var(--border)!important;color:var(--text-3)!important}
+@media(hover:hover){
+  .doc-card:hover{box-shadow:var(--sh-1)}
+}
+.btn:active,.chip:active,.doc-card:active{transform:translateY(1px) scale(.99)}
+
 /* 响应式断点（质量标准 #3：≥3 断点，写明栅格/间距/密度变化）
    ≥1280 桌面：营销 6 列栅格；模拟层 spec rail 常驻右侧
    1100-1279 笔电：能力域 3→2 列；rail 下移；hero 栅格保持双列但收窄
@@ -864,10 +898,30 @@ html[data-theme="light"] .cite{color:#245CB7}
   .nav .container{gap:12px}
   .nav .brand .name small{display:none}
   .nav-cta{gap:6px}
-  .nav-cta [data-exit="doc"]{font-size:0;width:44px;padding:0}
-  .nav-cta [data-exit="doc"]::after{content:"文";font-size:13px}
+  .nav-cta [data-exit="doc"]{width:auto;padding:7px 10px;font-size:12.5px;line-height:1.2;white-space:nowrap}
   .nav-cta [data-exit="system"]{padding:7px 10px;font-size:12.5px}
-  .hero{padding-top:calc(var(--nav-h) + 48px);padding-bottom:48px}
+  .theme-toggle{width:52px}
+  .hero{padding-top:calc(var(--nav-h) + 40px);padding-bottom:44px}
+  .hero h1{font-size:clamp(32px,9vw,42px);line-height:1.12;letter-spacing:-.035em}
+  .hero .lead{font-size:14.5px;line-height:1.75}
+  .hero .ctas{align-items:center;gap:14px 18px}
+  .hero-note{font-size:12px;line-height:1.65}
+  .view-hd{padding:40px 0 24px}
+  .view-hd p{font-size:14px;line-height:1.75}
+  .screen-block{padding:18px;gap:16px}
+  .docs-hero{grid-template-columns:minmax(0,1fr);gap:16px}
+  .docs-hero .btn{width:100%}
+  .doc-grid{grid-template-columns:minmax(0,1fr)}
+  .system-address{align-items:flex-start;flex-direction:column}
+  .exit-panel .terminal-cta{display:grid;grid-template-columns:minmax(0,1fr)}
+  .exit-panel .terminal-cta .btn{width:100%}
+  body[data-view="landing"] #view-landing{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .mobile-actions{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px;padding:7px;border:1px solid var(--border);border-radius:18px;background:rgba(8,13,22,.9);box-shadow:0 16px 44px rgba(0,0,0,.42);backdrop-filter:blur(18px) saturate(140%)}
+  html[data-theme="light"] .mobile-actions{background:rgba(255,255,255,.92)}
+  .mobile-actions a,.mobile-actions button{min-height:46px;border-radius:12px;font-size:13.5px;font-weight:650;display:flex;align-items:center;justify-content:center}
+  .mobile-actions a{border:1px solid var(--border);color:var(--text);background:var(--ghost-bg)}
+  .mobile-actions button{background:linear-gradient(120deg,var(--glow),#26B6F0);color:#04121A}
+  body:not([data-view="landing"]) .mobile-actions{display:none}
   .mini{height:230px}
   .metric-group{padding:12px 14px}
   .metric-group-hd{margin-bottom:6px}
@@ -991,7 +1045,7 @@ html[data-theme="light"] .cite{color:#245CB7}
           </span>
         </span>
       </button>
-      <button class="btn btn-ghost btn-sm" data-exit="doc">开发文档</button>
+      <button class="btn btn-ghost btn-sm nav-doc" data-exit="doc">开发文档</button>
       <button class="btn btn-ghost btn-sm" data-exit="system">进入系统</button>
     </div>
   </div>
@@ -1005,8 +1059,7 @@ html[data-theme="light"] .cite{color:#245CB7}
       <div>
         <span class="eyebrow">AgentHub · 2026</span>
         <div class="title-lock">
-          <h1 tabindex="-1"><span class="title-line"><span class="title-outline" aria-hidden="true">让每一次 AI 作业</span><span class="title-fill">让每一次 AI 作业</span></span><span class="title-line"><span class="title-outline" aria-hidden="true">可运营 · 可审计 · 可控 · 可评测</span><span class="title-fill hl">可运营 · 可审计 · 可控 · 可评测</span></span></h1>
-          <div class="title-aim" aria-hidden="true"><span class="aim-frame"></span><i class="aim-corner tl"></i><i class="aim-corner tr"></i><i class="aim-corner bl"></i><i class="aim-corner br"></i><span class="aim-cross"></span><span class="title-warm"></span><span class="title-needle"></span></div>
+          <h1 tabindex="-1"><span class="title-line"><span class="title-outline" aria-hidden="true">让每一次 AI 作业</span><span class="title-fill">让每一次 AI 作业</span></span><span class="title-line"><span class="title-outline" aria-hidden="true">可运营 · 可审计</span><span class="title-fill hl">可运营 · 可审计</span></span><span class="title-line"><span class="title-outline" aria-hidden="true">可控 · 可评测</span><span class="title-fill hl">可控 · 可评测</span></span></h1>
         </div>
         <p class="lead">把分散的 AI 能力组织成一条可管理的工作流程：提出问题后，合适的专家在授权范围内完成作业；重要操作由人确认，结果、依据与处理记录随时可查。</p>
         <div class="four">
@@ -1146,7 +1199,7 @@ html[data-theme="light"] .cite{color:#245CB7}
         <div class="boundary">
           <h3 style="font-size:16px; margin-bottom:2px">数据边界与暴露收敛</h3>
           <div class="item"><i aria-hidden="true"></i><div><b>密钥只在服务端</b><p>模型密钥、渠道凭据、MCP 请求头密文落库；介绍页侧不放任何密钥。</p></div></div>
-          <div class="item"><i aria-hidden="true"></i><div><b>云端 Agent 不接触业务数据</b><p>在线体验问答只用公开介绍内容与平台使用文档，不接入业务知识库正文、工具回参、会话数据或任何 PII。</p></div></div>
+          <div class="item"><i aria-hidden="true"></i><div><b>云端 Agent 不接入业务系统</b><p>在线体验问答只使用公开介绍内容与平台使用文档，不接入业务知识库正文、业务工具或真实会话。请勿输入公司资料、账号密钥或个人敏感信息；内容会发送到云端模型生成回答。</p></div></div>
           <div class="item"><i aria-hidden="true"></i><div><b>系统必须登录</b><p>演示期采用演示账号 + IP 白名单；写工具确认链路不无鉴权暴露公网；管理页深链需鉴权回跳。</p></div></div>
           <div class="item"><i aria-hidden="true"></i><div><b>私有化可整体搬走</b><p>整套系统可私有化部署在云服务器，运行不依赖介绍页。</p></div></div>
         </div>
@@ -1169,11 +1222,10 @@ html[data-theme="light"] .cite{color:#245CB7}
         </div>
         <div class="terminal-cta">
           <a class="btn btn-primary" href="#/qa">开始问答</a>
-          <span class="tag err">数据边界常驻</span>
         </div>
       </div>
       <div class="qa-demo">
-        <div class="hd"><span class="tag glow">云端 Agent</span><span class="muted" style="font-size:12.5px">只答平台使用问题 · 不接触业务数据</span></div>
+        <div class="hd"><span class="tag glow">云端 Agent</span><span class="muted" style="font-size:12.5px">只答平台使用问题 · 不接入业务系统</span></div>
         <div class="bubble"><span class="av z" aria-hidden="true">小Z</span><div class="body"><p class="txt">写操作命中「需确认」档位时本轮暂停，对话内弹确认卡片；你处置后同轮继续，决策写入权限决策审计。这是三层权限模型的第 ② 层。</p></div></div>
         <div class="states" style="margin-top:14px"><span class="tag">允许本次</span><span class="tag">记住该工具</span><span class="tag err">拒绝</span></div>
         <div class="notice" style="margin-top:14px">来源：《开发总览手册》§6.3 三层权限模型（示例回答；实际问答由云端 Agent 实时生成）</div>
@@ -1191,7 +1243,7 @@ html[data-theme="light"] .cite{color:#245CB7}
         <div class="faq-list">
           <details class="faq-item"><summary>AgentHub、小Z和领域专家是什么关系？</summary><p>AgentHub 是管理工作流程的平台；小Z 负责理解请求并分派任务；领域专家在授权范围内完成具体作业。你只需要提出目标，不需要手动挑选每一个能力。</p></details>
           <details class="faq-item"><summary>是不是每一步都要人工确认？</summary><p>不是。查询、检索等低风险操作可以自动完成；涉及写入、删除或对外发送的重要操作会暂停并请求确认。你可以允许本次、记住该工具或拒绝。</p></details>
-          <details class="faq-item"><summary>在线体验会使用我们公司的资料吗？</summary><p>不会。公开体验只使用平台介绍与使用文档，所有回答均为模拟内容，不接入业务知识库、业务工具、真实会话或个人信息。</p></details>
+          <details class="faq-item"><summary>在线体验会使用我们公司的资料吗？</summary><p>不会主动读取或接入公司资料。公开体验只使用平台介绍与使用文档，不接入业务知识库、业务工具或真实会话；你输入的内容会发送到云端模型生成回答，请勿输入公司资料、账号密钥或个人敏感信息。</p></details>
           <details class="faq-item"><summary>怎样判断结果是否可靠？</summary><p>每次作业都会保留使用了哪些能力、经过哪些确认、依据是什么以及最终结果。管理员还可以通过评测样本持续检查检索与回答质量。</p></details>
         </div>
         <details id="glossary">
@@ -1224,10 +1276,10 @@ html[data-theme="light"] .cite{color:#245CB7}
       <div class="cols">
         <div>
           <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span><span class="name">AgentHub<small>企业级智能业务运行平台</small></span></a>
-          <p style="font-size:13px; color:var(--text-3); margin-top:14px; max-width:34ch">本页仅承载产品介绍、公开内容问答与跳转链接，不承载真实系统页面，不保存密钥，不接触业务数据。</p>
+          <p style="font-size:13px; color:var(--text-3); margin-top:14px; max-width:34ch">本页仅承载产品介绍、公开内容问答与跳转链接，不承载真实系统页面，不保存密钥，不接入业务系统；问答内容会发送到云端模型。</p>
         </div>
         <div><h4>产品</h4><ul><li><a href="#flow">运行流程</a></li><li><a href="#domains">能力域</a></li><li><a href="#arch">部署架构</a></li><li><a href="#trial">在线体验</a></li><li><a href="#faq">常见问题</a></li></ul></div>
-        <div><h4>出口</h4><ul><li><a href="#/exit/system">进入系统（跳转说明）</a></li><li><a href="#/exit/doc">开发文档（跳转说明）</a></li><li><a href="#/qa">平台使用问答</a></li></ul></div>
+        <div><h4>出口</h4><ul><li><a href="#/exit/system">进入系统（跳转说明）</a></li><li><a href="#/exit/doc">开发文档</a></li><li><a href="#/qa">平台使用问答</a></li></ul></div>
       </div>
       <div class="legal">
         <span>© 2026 AgentHub · 公开体验版，流程与配置演示为模拟，问答由云端 Agent 实时生成，不包含真实业务数据。</span>
@@ -1236,6 +1288,11 @@ html[data-theme="light"] .cite{color:#245CB7}
     </div>
   </footer>
 </main>
+
+<nav class="mobile-actions" aria-label="快捷操作">
+  <a href="#/exit/doc">开发文档</a>
+  <button type="button" data-exit="system">进入系统</button>
+</nav>
 
 <!-- ============================ 其余视图（C / D / E / 降级） ============================ -->
 <main id="view-exit" class="view container"></main>
@@ -1889,14 +1946,17 @@ function syncFlowTimer(){
   timer = null;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(playing && !reduced && !document.hidden && flowInView && !flowHovered && !flowFocusWithin){
-    timer = setInterval(()=>setStep(cur+1), 3800);
+    timer = setInterval(()=>setStep(cur+1), 2000);
   }
 }
 function setPlaying(on){
-  playing = on && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  playing = on && !reduced;
   [$("#playBtn"),$("#ringPlay")].forEach(b=>{
+    b.disabled = reduced;
     b.setAttribute("aria-pressed", String(playing));
-    b.textContent = playing ? "❙❙ 暂停" : "▶ 播放";
+    b.textContent = reduced ? "减少动态效果已开启" : playing ? "❙❙ 暂停" : "▶ 播放";
+    b.title = reduced ? "系统已开启减少动态效果，请使用上一步/下一步手动切换" : "";
   });
   syncFlowTimer();
 }
@@ -2209,15 +2269,9 @@ function setTitlePhase(phase){
 }
 function playTitle(){
   titleTimers.forEach(clearTimeout); titleTimers = [];
-  document.body.classList.remove("title-lit"); document.body.dataset.titlePhase = "armed";
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ setTitlePhase("lit"); return; }
-  setTitlePhase("aim");
-  titleTimers = [
-    setTimeout(()=>setTitlePhase("lock"),650),
-    setTimeout(()=>setTitlePhase("warm"),1150),
-    setTimeout(()=>setTitlePhase("ignite"),1800),
-    setTimeout(()=>setTitlePhase("lit"),2500)
-  ];
+  document.body.classList.remove("title-lit");
+  document.body.dataset.titlePhase = "lit";
+  requestAnimationFrame(()=>document.body.classList.add("title-lit"));
 }
 function startHeroTimer(){
   clearInterval(heroTimer);
@@ -2302,6 +2356,7 @@ const SIM_OPEN = ()=>$("#sim").getAttribute("aria-hidden")==="false";
 function showView(name){
   $$(".view").forEach(v=>v.classList.toggle("on", v.id==="view-"+name));
   $("#nav").style.display = name==="landing" ? "flex" : "none";
+  document.body.dataset.view = name;
   document.documentElement.style.overflow = name==="sim" ? "hidden" : "";
   document.body.style.overflow = name==="sim" ? "hidden" : "";
 }
@@ -2523,9 +2578,10 @@ new IntersectionObserver(entries=>{
   flowInView = entries.some(entry=>entry.isIntersecting);
   syncFlowTimer();
 },{threshold:0}).observe(flowSection);
-matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",event=>{
-  if(event.matches) setPlaying(false);
+matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change",()=>{
+  setPlaying(false);
 });
+setPlaying(false);
 
 let diagramView = "arch", diagramFlowStep = 1;
 const archMedia = matchMedia("(max-width:859px)");
@@ -2710,7 +2766,7 @@ function inputBar(chips, locked){
 const bubble = (who, cls, txt, meta) => `<div class="bubble ${cls==='me'?'me':''}"><span class="av ${cls}">${who.slice(0,2)}</span>
   <div class="body"><div class="who">${esc(who)}${meta?' · '+esc(meta):''}</div><div class="txt">${txt}</div></div></div>`;
 const toolCard = (name, status, dur, pre, open) => `<div class="tool-card ${open?'open':''}">
-  <div class="th" role="button" tabindex="0"><span class="tag ${status==='ok'?'ok':status==='err'?'err':'info'}">${status==='ok'?'成功':status==='err'?'失败':'进行中'}</span>
+  <div class="th" role="button" tabindex="0" aria-expanded="${open?'true':'false'}"><span class="tag ${status==='ok'?'ok':status==='err'?'err':'info'}">${status==='ok'?'成功':status==='err'?'失败':'进行中'}</span>
   <span class="nm">${esc(name)}</span><span class="muted" style="font-size:11px">MCP · 只读</span><span class="du">${dur}</span><span class="muted">▾</span></div>
   <div class="pre">${esc(pre)}</div></div>`;
 const screenNote = (src, extra) => `<div class="notice" style="margin-top:14px">口径：${esc(src)}${extra?' · '+esc(extra):''}。本屏全部为智能模拟数据与模拟交互，不接入真实系统与业务数据。</div>`;
@@ -2854,7 +2910,7 @@ const SCREENS = {
       <div class="wb-hd">华东区对账单核对 <span class="tag ok">已交付</span></div>
       <div class="wb-stream">
         ${bubble("财务专家","z",
-          `核对结论：台账 42 笔 / 发票 40 笔，差异 2 笔。<span class="cite" data-open-drawer="src">[1]</span><span class="cite" data-open-drawer="src">[2]</span>
+          `核对结论：台账 42 笔 / 发票 40 笔，差异 2 笔。<button type="button" class="cite" data-open-drawer="src" aria-label="查看参考来源 1">[1]</button><button type="button" class="cite" data-open-drawer="src" aria-label="查看参考来源 2">[2]</button>
           <ul style="margin:11px 0 0; display:grid; gap:7px; font-size:13.5px">
             <li>· #E-2231：金额差 <b>1,280.00</b>，已按你的确认写回备注。</li>
             <li>· #E-2244：发票缺失，已挂起并标注原因。</li>
@@ -2869,7 +2925,7 @@ const SCREENS = {
       </div>
       <div class="wb-input">${inputBar()}</div>
     </div></div>
-    <aside class="drawer ${st==='empty-src'?'':'open'}" aria-label="参考来源">
+    <aside class="drawer ${st==='empty-src'?'':'open'}" aria-label="参考来源" aria-hidden="${st==='empty-src'?'true':'false'}" ${st==='empty-src'?'inert':''}>
       <div class="dh"><b style="font-size:14px">参考来源</b><span class="muted" style="font-size:12px">命中片段可见 · 全文需权限</span>
         <button class="btn btn-ghost btn-sm" style="margin-left:auto" data-close-drawer>收起</button></div>
       <div class="db">
@@ -3022,13 +3078,36 @@ function spec(flow, screen, entry, exit, note1, note2){
 function bindScreenEvents(){
   const box = $("#screenBox"); if(!box) return;
   $$(".tool-card .th", box).forEach(th=>{
-    const t = ()=>th.parentElement.classList.toggle("open");
+    const t = ()=>{
+      const open = th.parentElement.classList.toggle("open");
+      th.setAttribute("aria-expanded", String(open));
+    };
     th.addEventListener("click", t);
     th.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); t(); } });
   });
   const drawer = $(".drawer", box);
-  $$("[data-open-drawer]", box).forEach(b=>b.addEventListener("click", ()=>{ if(drawer) drawer.classList.add("open"); }));
-  $$("[data-close-drawer]", box).forEach(b=>b.addEventListener("click", ()=>{ if(drawer) drawer.classList.remove("open"); }));
+  let drawerReturnFocus = null;
+  const setDrawer = open => {
+    if(!drawer) return;
+    drawer.classList.toggle("open", open);
+    drawer.inert = !open;
+    drawer.setAttribute("aria-hidden", String(!open));
+    if(open) drawer.querySelector("[data-close-drawer]")?.focus({preventScroll:true});
+    else drawerReturnFocus?.focus({preventScroll:true});
+  };
+  if(drawer){
+    const open = drawer.classList.contains("open");
+    drawer.inert = !open;
+    drawer.setAttribute("aria-hidden", String(!open));
+  }
+  $$("[data-open-drawer]", box).forEach(b=>b.addEventListener("click", ()=>{ drawerReturnFocus=b; setDrawer(true); }));
+  $$("[data-close-drawer]", box).forEach(b=>b.addEventListener("click", ()=>setDrawer(false)));
+  drawer?.addEventListener("keydown", e=>{
+    if(e.key==="Escape" && drawer.classList.contains("open")){
+      e.preventDefault();
+      setDrawer(false);
+    }
+  });
   $$("[data-copy]",box).forEach(b=>b.addEventListener("click",()=>{
     $("#copyStatus",box).textContent="已复制（模拟）";
     b.textContent="已复制";
@@ -3101,10 +3180,17 @@ function bindScreenEvents(){
    口径：设计稿 §2.3 第 8 项「介绍页 → 工作台、开发文档；管理页深链需鉴权回跳」
    ============================================================ */
 let EXIT_KIND = "system", QA_SEED = null;
-const SYSTEM_URL = "https://47.238.161.7";
+const SYSTEM_URL = "https://8.210.218.132";
+const DOC_URL = "https://github.com/HH112-ux/AgentHub#文档入口";
+const DOC_LINKS = [
+  { key:"overview", title:"项目概览", desc:"功能范围、技术栈、快速开始与验证方式。", href:"https://github.com/HH112-ux/AgentHub#readme" },
+  { key:"architecture", title:"架构设计", desc:"系统分层、数据边界、接口与事件契约。", href:"https://github.com/HH112-ux/AgentHub/blob/main/docs/superpowers/specs/2026-11-20-agenthub-decomposition-design.md" },
+  { key:"configuration", title:"配置部署", desc:"环境变量、双栈端口、初始化链与密钥边界。", href:"https://github.com/HH112-ux/AgentHub/blob/main/docs/configuration.md" },
+  { key:"contributing", title:"贡献指南", desc:"分支约定、测试门禁与 Pull Request 流程。", href:"https://github.com/HH112-ux/AgentHub/blob/main/CONTRIBUTING.md" },
+];
 const OUT = {
-  system:{ label:"进入系统", tgt:SYSTEM_URL, desc:"跳转到云服务器上的任务工作台，需登录后使用" },
-  doc:{ label:"开发文档", tgt:"", desc:"跳转到平台使用与开发文档，公开可读" },
+  system:{ label:"进入系统", tgt:SYSTEM_URL },
+  doc:{ label:"开发文档", tgt:DOC_URL },
 };
 function viewHead(kicker, title, sub, tags){
   return `<div class="view-hd"><span class="eyebrow">${esc(kicker)}</span>
@@ -3115,26 +3201,39 @@ function viewHead(kicker, title, sub, tags){
       <a class="btn btn-ghost btn-sm" href="#/qa" ${location.hash==='#/qa'?'aria-current="page"':''}>在线体验问答</a>
       ${INTERNAL_PREVIEW?`<a class="btn btn-ghost btn-sm" href="#/onboard" ${location.hash==='#/onboard'?'aria-current="page"':''}>首登引导</a>`:''}</div></div>`;
 }
+async function copyText(text){
+  if(navigator.clipboard?.writeText){
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+  }
+  const input = document.createElement("textarea");
+  input.value = text;
+  input.setAttribute("readonly","");
+  input.style.cssText = "position:fixed;top:-1000px;opacity:0";
+  document.body.append(input);
+  input.select();
+  let copied = false;
+  try { copied = document.execCommand("copy"); } catch {}
+  input.remove();
+  return copied;
+}
 function renderExit(){
-  const k = OUT[EXIT_KIND] ? EXIT_KIND : "system", o = OUT[k];
-  const configured = !!o.tgt;
+  const k = OUT[EXIT_KIND] ? EXIT_KIND : "system", o = OUT[k], isDoc = k === "doc";
   $("#view-exit").innerHTML = viewHead("继续使用 AgentHub",
-    configured ? o.label : `${o.label}入口正在准备中`,
-    configured ? "入口将在新标签打开，当前页面与浏览位置保持不变。" : "入口地址登记后才会开放跳转。在地址可用前，本页不会展示无效链接，也不会要求你提交账号或业务信息。",
-    ["入口状态透明","不展示无效链接","不收集业务数据"])+
+    o.label,
+    isDoc ? "从项目概览到部署配置，直接查看公开仓库中的最新文档。内容随仓库更新，无需登录即可阅读。" : "任务工作台部署在云服务器上，使用团队账号登录。入口将在新标签打开，当前页面保持不变。",
+    isDoc ? ["项目概览","架构设计","配置部署","贡献指南"] : ["云服务器","账号登录","安全访问"])+
   `<div class="flow-cards">
-    <section class="screen-block">
-      <div class="sh"><span class="id">入口状态</span><h3>${esc(o.label)}${configured?'已就绪':'暂未开放'}</h3><span class="entry">${configured?'新标签打开':'地址登记后自动开放'}</span></div>
-      ${configured
-        ? `<div class="banner"><span aria-hidden="true">✓</span> 入口已配置，点击后将在新标签打开云服务器上的任务工作台。</div>`
-        : `<div class="banner err"><span aria-hidden="true">⛔</span> 管理员尚未登记可用地址，因此入口暂时关闭。你可以先返回介绍页，或使用下面的公开体验。</div>`}
-      <div class="terminal-cta" style="margin-top:14px">
-        ${configured
-          ? `<a class="btn btn-primary" href="${esc(o.tgt)}" target="_blank" rel="noopener">${esc(o.label)}</a>`
-          : `<button class="btn btn-ghost" disabled>${esc(o.label)}</button>`}
-        <a class="btn btn-ghost" href="#/">返回介绍页</a>
-      </div>
-      <p class="muted" style="font-size:12.5px;margin-top:10px">${configured?'入口地址已由部署方登记。':`不可用原因：${esc(o.tgt || '地址待登记')}。`}${esc(o.desc)}。</p>
+    <section class="screen-block exit-panel">
+      <div class="sh"><span class="id">${isDoc?'文档入口':'系统入口'}</span><h3>${isDoc?'查看 AgentHub 开发文档':'打开 AgentHub 工作台'}</h3><span class="entry">${isDoc?'GitHub 打开':'新标签打开'}</span></div>
+      ${isDoc
+        ? `<div class="docs-hero"><p>文档与代码在同一个公开仓库维护，包含启动步骤、架构决策、配置口径与协作规范。</p><a class="btn btn-primary" href="${esc(o.tgt)}" target="_blank" rel="noopener">打开 GitHub 文档 <span aria-hidden="true">↗</span></a></div>
+           <div class="doc-grid">${DOC_LINKS.map(doc=>`<a class="doc-card" data-doc="${doc.key}" href="${esc(doc.href)}" target="_blank" rel="noopener"><b>${esc(doc.title)}<span aria-hidden="true">↗</span></b><small>${esc(doc.desc)}</small></a>`).join("")}</div>`
+        : `<div class="system-entry">
+             <div class="system-address"><code>${esc(SYSTEM_URL)}</code><button class="btn btn-ghost btn-sm" type="button" data-copy-system>复制地址</button></div>
+             <div class="terminal-cta"><a class="btn btn-primary" href="${esc(o.tgt)}" target="_blank" rel="noopener">进入系统 <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="#/">返回介绍页</a></div>
+             <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+             <div class="notice">服务器使用自签名证书，浏览器可能提示连接不受信任。请先核对地址为 <b>${esc(SYSTEM_URL)}</b>，仅在团队确认该地址与证书后继续访问；不要在提醒页面输入账号或密码。</div>
+           </div>`}
     </section>
     <section class="screen-block">
       <div class="sh"><span class="id">公开体验</span><h3>先了解平台如何工作</h3><span class="entry">无需登录</span></div>
@@ -3146,11 +3245,16 @@ function renderExit(){
       <div class="notice" style="margin-top:14px">公开问答由云端 Agent 实时生成；配置与流程演示仍为模拟数据，不连接真实业务系统。</div>
     </section>
   </div>`;
+  $$("[data-copy-system]").forEach(button=>button.addEventListener("click",async()=>{
+    const status = $("#copyStatus");
+    const copied = await copyText(SYSTEM_URL);
+    status.textContent = copied ? "地址已复制，可以粘贴给团队成员。" : `自动复制失败，请手动复制：${SYSTEM_URL}`;
+  }));
 }
 
 /* ============================================================
    Flow D · 在线体验问答（4 屏 + 边界拦截）
-   口径：设计稿 D5 / D9 —— 云端 Agent 不接触业务知识库正文、工具回参、会话数据与 PII
+   口径：设计稿 D5 / D9 —— 云端 Agent 不接入业务知识库正文、业务工具或真实会话；访客输入会发送到云端，禁止提交业务数据与 PII
    ============================================================ */
 const QA_KB = [
   { q:"专家提示词怎么写才好？" },
@@ -3170,6 +3274,7 @@ const ERROR_TEXT = {
   service_not_configured: "体验助手还没有就绪，请稍后再来。",
   service_unavailable: "体验助手暂时不可用，请稍后再试。",
 };
+const MAX_VISIBLE_MESSAGES = 40;
 let QA_MSGS = [], transcript = [], QA_BUSY = false;
 
 function clip(value, chars) {
@@ -3177,25 +3282,97 @@ function clip(value, chars) {
   return all.length > chars ? `${all.slice(0, chars).join('')}…` : value;
 }
 
-async function qaAsk(text) {
+function qaMessageHTML(m, index) {
+  let content = "";
+  if(m.role==="u") content = bubble("你","me",esc(m.text),"你的问题");
+  else if(m.role==="a") content = bubble("云端 Agent","z",
+    (m.live ? `<span>${esc(m.text)}</span><span class="cursor"></span>` : esc(m.text)),
+    m.live ? "正在回答" : "回答");
+  else if(m.role==="err") content = `<div class="banner err"><span aria-hidden="true">⚠</span>
+    <div><b>${esc(m.text)}</b>
+    <button class="btn btn-ghost btn-sm" data-retry="${index}" style="margin-top:8px">重试</button></div></div>`;
+  return `<div class="qa-msg" data-qa-index="${index}">${content}</div>`;
+}
+
+function updateQAChrome() {
+  const qa = $("#view-qa");
+  if(qa) $$("[data-q]", qa).forEach(b=>{ b.disabled = QA_BUSY; });
+  $$("[data-send]").forEach(b=>{
+    b.disabled = QA_BUSY;
+    b.textContent = QA_BUSY ? "回答中…" : "发送";
+  });
+  $$("[data-clear]").forEach(b=>{ b.disabled = QA_BUSY; });
+  if(qa) $$("[data-retry]", qa).forEach(b=>{ b.disabled = QA_BUSY; });
+  const input = $("#qaInput");
+  if(input){
+    input.readOnly = QA_BUSY;
+    input.setAttribute("aria-busy", String(QA_BUSY));
+  }
+}
+
+function bindQARetry(root = document) {
+  $$("[data-retry]", root).forEach(b=>b.addEventListener("click",()=>{
+    const index = Number(b.dataset.retry);
+    const q = QA_MSGS[index - 1]?.text;
+    if(q) qaAsk(q, index);
+    else renderQA();
+  }));
+}
+
+function announceQA(text) {
+  const live = $("#qaLive");
+  if(live) live.textContent = text;
+}
+
+function qaFollowsStream() {
+  const stream = $("#qaStream");
+  return !!stream && stream.scrollHeight - stream.scrollTop - stream.clientHeight < 96;
+}
+
+function scrollQA(force = false, follows = qaFollowsStream()) {
+  const stream = $("#qaStream");
+  if(stream && (force || follows)) stream.scrollTop = stream.scrollHeight;
+}
+
+function updateQAMessage(index) {
+  const follows = qaFollowsStream();
+  const stream = $("#qaStream");
+  const host = stream ? $(`[data-qa-index="${index}"]`, stream) : null;
+  if(host) host.outerHTML = qaMessageHTML(QA_MSGS[index], index);
+  else renderQA();
+  updateQAChrome();
+  const fresh = stream?.querySelector(`[data-qa-index="${index}"]`);
+  if(fresh) bindQARetry(fresh);
+  return follows;
+}
+
+async function qaAsk(text, retryIndex = null) {
   const q = (text||"").trim();
   if(!q || QA_BUSY) return;
-  QA_MSGS.push({role:"u", text:q});
-  QA_MSGS.push({role:"a", text:"", live:true});
+  const retrying = Number.isInteger(retryIndex)
+    && QA_MSGS[retryIndex]?.role === "err"
+    && QA_MSGS[retryIndex - 1]?.role === "u";
+  if(!retrying) QA_MSGS.push({role:"u", text:q});
+  const answer = {role:"a", text:"", live:true};
+  if(retrying) QA_MSGS[retryIndex] = answer;
+  else QA_MSGS.push(answer);
+  if(QA_MSGS.length > MAX_VISIBLE_MESSAGES) QA_MSGS.splice(0, QA_MSGS.length - MAX_VISIBLE_MESSAGES);
+  const msgIdx = QA_MSGS.indexOf(answer);
   QA_BUSY = true;
-  renderQA();
+  renderQA({focusInput:true, forceScroll:true});
+  announceQA("正在生成回答。");
 
-  const msgIdx = QA_MSGS.length - 1;
   let draft = "";
   let settled = false;
 
   const showFailure = code => {
     if(settled) return;
     settled = true;
-    if(draft) QA_MSGS[msgIdx] = {role:"a", text:`${draft}…（回答中断）`, live:false};
-    else QA_MSGS[msgIdx] = {role:"err", text: ERROR_TEXT[code] ?? ERROR_TEXT.service_unavailable};
+    const text = draft ? `${draft}…（回答中断）` : ERROR_TEXT[code] ?? ERROR_TEXT.service_unavailable;
+    QA_MSGS[msgIdx] = draft ? {role:"a", text, live:false} : {role:"err", text};
     QA_BUSY = false;
-    renderQA();
+    scrollQA(false, updateQAMessage(msgIdx));
+    announceQA(text);
   };
 
   try {
@@ -3220,7 +3397,7 @@ async function qaAsk(text) {
       if(frame.event === "delta") {
         draft += typeof payload.text === "string" ? payload.text : "";
         QA_MSGS[msgIdx] = {role:"a", text:draft, live:true};
-        renderQA();
+        scrollQA(false, updateQAMessage(msgIdx));
         return false;
       }
       if(frame.event === "done") {
@@ -3228,8 +3405,10 @@ async function qaAsk(text) {
         const finalText = typeof payload.text === "string" && payload.text ? payload.text : draft;
         QA_MSGS[msgIdx] = {role:"a", text:finalText, live:false};
         transcript.push({role:"user", text:q}, {role:"assistant", text:clip(finalText, HISTORY_ANSWER_CHARS)});
+        if(transcript.length > MAX_HISTORY_ITEMS * 2) transcript.splice(0, transcript.length - MAX_HISTORY_ITEMS * 2);
         QA_BUSY = false;
-        renderQA();
+        scrollQA(false, updateQAMessage(msgIdx));
+        announceQA(`回答完成：${finalText}`);
         return true;
       }
       if(frame.event === "error") {
@@ -3244,47 +3423,39 @@ async function qaAsk(text) {
   }
 }
 
-function renderQA() {
+function renderQA(options = {}) {
+  const focusInput = options.focusInput ?? document.activeElement?.id === "qaInput";
   const chips = QA_KB.map(k=>`<button class="chip" data-q="${esc(k.q)}" ${QA_BUSY?'disabled':''}>${esc(k.q)}</button>`).join("")
-    + `<button class="chip" data-q="帮我把上个月华东区的对账差异列出来" style="border-color:rgba(255,92,108,.4)" ${QA_BUSY?'disabled':''}>⚠ 业务数据问题（边界演示）</button>`;
+    + `<button class="chip chip-boundary" data-q="帮我把上个月华东区的对账差异列出来" ${QA_BUSY?'disabled':''}>业务数据问题（边界演示）</button>`;
   const body = QA_MSGS.length===0
     ? `<div class="empty"><div class="ic">💬</div><b style="font-size:15px">问我平台怎么用</b>
        <p style="font-size:13.5px; margin-top:8px">点上方推荐问题，或直接输入。会话历史仅在本次浏览内存在，关闭即清、不持久化。</p></div>`
-    : QA_MSGS.map(m=>{
-        if(m.role==="u") return bubble("你","me",esc(m.text),"你的问题");
-        if(m.role==="a") return bubble("云端 Agent","z",
-            (m.live ? `<span>${esc(m.text)}</span><span class="cursor"></span>` : esc(m.text)),
-            m.live ? "正在回答" : "回答");
-        if(m.role==="err") return `<div class="banner err"><span aria-hidden="true">⚠</span>
-          <div><b>${esc(m.text)}</b>
-          <button class="btn btn-ghost btn-sm" data-retry style="margin-top:8px">重试</button></div></div>`;
-        return "";
-      }).join("");
+    : QA_MSGS.map(qaMessageHTML).join("");
   $("#view-qa").innerHTML = viewHead("在线体验问答",
     "先了解平台怎么用",
-    "直接询问配置、权限、审计或工具接入。回答由云端 Agent 实时生成，仅基于公开介绍内容与平台使用文档；涉及业务数据的问题会被拒绝。",
-    ["公开内容问答","实时生成","业务数据不进入","历史仅本次浏览"])+
+    "直接询问配置、权限、审计或工具接入。回答由云端 Agent 实时生成，仅基于公开介绍内容与平台使用文档；请勿输入业务数据或个人信息，此类内容会先发送到云端，再由 Agent 拒绝处理。",
+    ["公开内容问答","实时生成","不接入业务系统","历史仅本次浏览"])+
   `<div class="flow-cards">
     <div class="card" style="overflow:hidden">
       <div class="hd" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:14px 16px; border-bottom:1px solid var(--border-3)">
         <span class="tag glow">云端 Agent</span>
         <b style="font-size:14.5px">平台使用问答</b>
-        <span class="tag err" style="margin-left:auto">边界声明常驻</span>
       </div>
       <div style="padding:16px">
         <div class="chips" id="qaChips">${chips}</div>
         <div class="wb-stream" id="qaStream" style="border:1px solid var(--border-3); border-radius:var(--r-md); background:var(--bg-sunken); padding:16px; max-height:460px; overflow-y:auto">${body}</div>
+        <div id="qaLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
         <div style="display:flex; gap:9px; align-items:flex-end; margin-top:14px">
-          <input id="qaInput" aria-label="向 AgentHub 提问" placeholder="例如：审计在哪里看？" ${QA_BUSY?'disabled':''} style="flex:1; padding:11px 13px; border-radius:10px; border:1px solid var(--border-2); background:var(--bg-container); color:var(--text); font:inherit" />
+          <input id="qaInput" aria-label="向 AgentHub 提问" placeholder="例如：审计在哪里看？" ${QA_BUSY?'readonly':''} style="flex:1; padding:11px 13px; border-radius:10px; border:1px solid var(--border-2); background:var(--bg-container); color:var(--text); font:inherit" />
           <button class="btn btn-primary btn-sm" data-send ${QA_BUSY?'disabled':''}>${QA_BUSY?'回答中…':'发送'}</button>
           <button class="btn btn-ghost btn-sm" data-clear ${QA_BUSY?'disabled':''}>清空</button>
         </div>
-        <div class="notice" style="margin-top:12px">本问答由云端 Agent 实时生成，仅基于公开介绍内容与平台使用文档；不接入业务知识库、工具回参、会话数据或任何 PII。</div>
+        <div class="notice" style="margin-top:12px">本问答由云端 Agent 实时生成，仅基于公开介绍内容与平台使用文档；不接入业务知识库、业务工具或真实会话。请勿输入公司资料、账号密钥或个人敏感信息，内容会发送到云端模型。</div>
       </div>
     </div>
     <div class="terminal">
       <div class="term ok"><b>✅ Success</b>拿到平台使用答案，回答由云端 Agent 实时生成</div>
-      <div class="term err"><b>❌ Error</b>服务不可用 → 明确报错并保留你的提问；问到业务数据 → Agent 拒绝回答</div>
+      <div class="term err"><b>❌ Error</b>服务不可用 → 明确报错并保留你的提问；收到业务数据 → Agent 拒绝处理</div>
       <div class="term ab"><b>↩ Abandon</b>关闭页面即清上下文，会话内历史不持久化</div>
     </div>
   </div>`;
@@ -3292,14 +3463,11 @@ function renderQA() {
   const send=()=>qaAsk($("#qaInput").value);
   $$("[data-send]").forEach(b=>b.addEventListener("click",send));
   $("#qaInput").addEventListener("keydown",e=>{ if(e.key==="Enter" && !e.isComposing){e.preventDefault();send();} });
-  $$("[data-clear]").forEach(b=>b.addEventListener("click",()=>{ QA_MSGS=[]; transcript=[]; renderQA(); }));
-  $$("[data-retry]").forEach(b=>b.addEventListener("click",()=>{
-    const q=[...QA_MSGS].reverse().find(m=>m.role==="u")?.text;
-    QA_MSGS.pop();
-    if(q) qaAsk(q); else renderQA();
-  }));
-  const stream = $("#qaStream");
-  if(stream) stream.scrollTop = stream.scrollHeight;
+  $$("[data-clear]").forEach(b=>b.addEventListener("click",()=>{ QA_MSGS=[]; transcript=[]; renderQA({focusInput:true, forceScroll:true}); }));
+  bindQARetry();
+  updateQAChrome();
+  scrollQA(options.forceScroll ?? true);
+  if(focusInput) $("#qaInput")?.focus({preventScroll:true});
   if(QA_SEED){ const s=QA_SEED; QA_SEED=null; qaAsk(s); }
 }
 

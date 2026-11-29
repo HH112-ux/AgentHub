@@ -33,9 +33,9 @@ export function createCloudAgentsClient({
   }
 
   /** @param {string} path
-   * @param {{ method?: string, body?: unknown, idempotencyKey?: string }} [options]
+   * @param {{ method?: string, body?: unknown, idempotencyKey?: string, signal?: AbortSignal }} [options]
    */
-  async function request(path, { method = 'GET', body, idempotencyKey } = {}) {
+  async function request(path, { method = 'GET', body, idempotencyKey, signal } = {}) {
     const pathname = typeof path === 'string' ? path.split('?')[0] : '';
     if (!/^\/api\/v1\/cloud\/(agents|environments|sessions|models)(\/[A-Za-z0-9_-]+)*$/.test(pathname)
       || /[#\\\r\n]/.test(path) || !['GET', 'POST'].includes(method)) {
@@ -61,7 +61,10 @@ export function createCloudAgentsClient({
     let upstreamRequestId;
     let phase = 'await_headers';
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const abort = () => controller.abort();
+    if (signal?.aborted) abort();
+    else signal?.addEventListener('abort', abort, { once: true });
+    const timer = setTimeout(abort, timeoutMs);
     try {
       // A POST is attempted once. Caller-owned durable intent decides recovery.
       const response = await fetchImpl(url.href, { method, headers, body: encoded, redirect: 'manual', signal: controller.signal });
@@ -119,17 +122,20 @@ export function createCloudAgentsClient({
           errorCode: failure.code, outcome: failure.outcome });
       } catch { /* Diagnostics must never change request or recovery behavior. */ }
       throw failure;
-    } finally { clearTimeout(timer); }
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', abort);
+    }
   }
 
-  async function findResources(kind, metadata, maxPages = 20) {
+  async function findResources(kind, metadata, maxPages = 20, signal) {
     if (!['agents', 'environments'].includes(kind) || !Number.isInteger(maxPages) || maxPages < 1 || maxPages > 100) {
       throw fail('ai_configuration_invalid', 503, 'not_sent');
     }
     const found = [], cursors = new Set();
     let page;
     for (let index = 0; index < maxPages; index++) {
-      const result = await request(`/api/v1/cloud/${kind}?limit=100${page ? `&page=${encodeURIComponent(page)}` : ''}`);
+      const result = await request(`/api/v1/cloud/${kind}?limit=100${page ? `&page=${encodeURIComponent(page)}` : ''}`, { signal });
       if (!Array.isArray(result?.data) || typeof result.has_more !== 'boolean') throw fail('ai_response_invalid');
       for (const resource of result.data) {
         if (!resource || typeof resource !== 'object' || typeof resource.id !== 'string') throw fail('ai_response_invalid');
