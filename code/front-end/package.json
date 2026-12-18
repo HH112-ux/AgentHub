@@ -24,7 +24,7 @@
     "@element-plus/icons-vue": "2.3.2",
     "@iconify/vue": "^5.0.1",
     "@noble/ciphers": "^2.4.0",
-    "@vueuse/core": "14.4.0",
+    "@vueuse/core": "15.1.0",
     "@wangeditor-next/editor": "6.4.1",
     "@wangeditor-next/editor-for-vue": "6.4.1",
     "animate.css": "4.1.1",
