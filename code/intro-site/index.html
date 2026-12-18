@@ -3262,7 +3262,8 @@ const QA_KB = [
   { q:"审计在哪里看？" },
   { q:"怎么接 MCP？" },
 ];
-const CHAT_ENDPOINT = "/functions/v1/app/api/chat";
+const CHAT_ENDPOINT = window.AGENTHUB_CHAT_ENDPOINT || "/functions/v1/app/api/chat";
+const STATIC_PREVIEW = !window.AGENTHUB_CHAT_ENDPOINT && location.hostname.endsWith(".github.io");
 const MAX_HISTORY_ITEMS = 8;
 const HISTORY_ANSWER_CHARS = 600;
 const ERROR_TEXT = {
@@ -3296,15 +3297,17 @@ function qaMessageHTML(m, index) {
 
 function updateQAChrome() {
   const qa = $("#view-qa");
-  if(qa) $$("[data-q]", qa).forEach(b=>{ b.disabled = QA_BUSY; });
+  const locked = QA_BUSY || STATIC_PREVIEW;
+  if(qa) $$("[data-q]", qa).forEach(b=>{ b.disabled = locked; });
   $$("[data-send]").forEach(b=>{
-    b.disabled = QA_BUSY;
-    b.textContent = QA_BUSY ? "回答中…" : "发送";
+    b.disabled = locked;
+    b.textContent = STATIC_PREVIEW ? "未接入" : QA_BUSY ? "回答中…" : "发送";
   });
-  $$("[data-clear]").forEach(b=>{ b.disabled = QA_BUSY; });
-  if(qa) $$("[data-retry]", qa).forEach(b=>{ b.disabled = QA_BUSY; });
+  $$("[data-clear]").forEach(b=>{ b.disabled = locked; });
+  if(qa) $$("[data-retry]", qa).forEach(b=>{ b.disabled = locked; });
   const input = $("#qaInput");
   if(input){
+    input.disabled = STATIC_PREVIEW;
     input.readOnly = QA_BUSY;
     input.setAttribute("aria-busy", String(QA_BUSY));
   }
@@ -3348,7 +3351,7 @@ function updateQAMessage(index) {
 
 async function qaAsk(text, retryIndex = null) {
   const q = (text||"").trim();
-  if(!q || QA_BUSY) return;
+  if(!q || QA_BUSY || STATIC_PREVIEW) return;
   const retrying = Number.isInteger(retryIndex)
     && QA_MSGS[retryIndex]?.role === "err"
     && QA_MSGS[retryIndex - 1]?.role === "u";
@@ -3425,16 +3428,39 @@ async function qaAsk(text, retryIndex = null) {
 
 function renderQA(options = {}) {
   const focusInput = options.focusInput ?? document.activeElement?.id === "qaInput";
-  const chips = QA_KB.map(k=>`<button class="chip" data-q="${esc(k.q)}" ${QA_BUSY?'disabled':''}>${esc(k.q)}</button>`).join("")
-    + `<button class="chip chip-boundary" data-q="帮我把上个月华东区的对账差异列出来" ${QA_BUSY?'disabled':''}>业务数据问题（边界演示）</button>`;
-  const body = QA_MSGS.length===0
-    ? `<div class="empty"><div class="ic">💬</div><b style="font-size:15px">问我平台怎么用</b>
-       <p style="font-size:13.5px; margin-top:8px">点上方推荐问题，或直接输入。会话历史仅在本次浏览内存在，关闭即清、不持久化。</p></div>`
-    : QA_MSGS.map(qaMessageHTML).join("");
+  const locked = QA_BUSY || STATIC_PREVIEW;
+  const chips = QA_KB.map(k=>`<button class="chip" data-q="${esc(k.q)}" ${locked?'disabled':''}>${esc(k.q)}</button>`).join("")
+    + `<button class="chip chip-boundary" data-q="帮我把上个月华东区的对账差异列出来" ${locked?'disabled':''}>业务数据问题（边界演示）</button>`;
+  const emptyBody = STATIC_PREVIEW
+    ? `<div class="empty"><div class="ic">🧭</div><b style="font-size:15px">GitHub Pages 静态预览</b>
+       <p style="font-size:13.5px; margin-top:8px">当前页面只承载产品介绍与流程演示，不包含云端问答 Function。按 README 在本地或 Qoder Sites 部署后即可启用在线问答。</p></div>`
+    : `<div class="empty"><div class="ic">💬</div><b style="font-size:15px">问我平台怎么用</b>
+       <p style="font-size:13.5px; margin-top:8px">点上方推荐问题，或直接输入。会话历史仅在本次浏览内存在，关闭即清、不持久化。</p></div>`;
+  const body = QA_MSGS.length===0 ? emptyBody : QA_MSGS.map(qaMessageHTML).join("");
+  const intro = STATIC_PREVIEW
+    ? "GitHub Pages 版本用于展示产品介绍、运行流程与架构。在线体验问答需要部署 Functions 后在 Qoder Sites 或本地预览使用。"
+    : "直接询问配置、权限、审计或工具接入。回答由云端 Agent 实时生成，仅基于公开介绍内容与平台使用文档；请勿输入业务数据或个人信息，此类内容会先发送到云端，再由 Agent 拒绝处理。";
+  const tags = STATIC_PREVIEW
+    ? ["静态产品介绍","流程演示","在线问答需部署 Functions"]
+    : ["公开内容问答","实时生成","不接入业务系统","历史仅本次浏览"];
+  const qaNotice = STATIC_PREVIEW
+    ? `<div class="notice" style="margin-top:12px"><b>静态预览：</b>本页不执行服务端 Function；<a href="https://github.com/HH112-ux/AgentHub/tree/main/code/intro-site" target="_blank" rel="noopener">查看部署说明</a>。</div>`
+    : `<div class="notice" style="margin-top:12px">本问答由云端 Agent 实时生成，仅基于公开介绍内容与平台使用文档；不接入业务知识库、业务工具或真实会话。请勿输入公司资料、账号密钥或个人敏感信息，内容会发送到云端模型。</div>`;
+  const qaTerminal = STATIC_PREVIEW
+    ? `<div class="terminal">
+      <div class="term ok"><b>✅ Available</b>产品介绍、流程演示与架构说明可直接浏览</div>
+      <div class="term ab"><b>ℹ Static Preview</b>GitHub Pages 只承载静态页面，不执行服务端 Functions</div>
+      <div class="term err"><b>🔗 Want Q&amp;A</b>按 README 在本地或 Qoder Sites 部署后启用在线问答</div>
+    </div>`
+    : `<div class="terminal">
+      <div class="term ok"><b>✅ Success</b>拿到平台使用答案，回答由云端 Agent 实时生成</div>
+      <div class="term err"><b>❌ Error</b>服务不可用 → 明确报错并保留你的提问；收到业务数据 → Agent 拒绝处理</div>
+      <div class="term ab"><b>↩ Abandon</b>关闭页面即清上下文，会话内历史不持久化</div>
+    </div>`;
   $("#view-qa").innerHTML = viewHead("在线体验问答",
     "先了解平台怎么用",
-    "直接询问配置、权限、审计或工具接入。回答由云端 Agent 实时生成，仅基于公开介绍内容与平台使用文档；请勿输入业务数据或个人信息，此类内容会先发送到云端，再由 Agent 拒绝处理。",
-    ["公开内容问答","实时生成","不接入业务系统","历史仅本次浏览"])+
+    intro,
+    tags)+
   `<div class="flow-cards">
     <div class="card" style="overflow:hidden">
       <div class="hd" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:14px 16px; border-bottom:1px solid var(--border-3)">
@@ -3446,18 +3472,14 @@ function renderQA(options = {}) {
         <div class="wb-stream" id="qaStream" style="border:1px solid var(--border-3); border-radius:var(--r-md); background:var(--bg-sunken); padding:16px; max-height:460px; overflow-y:auto">${body}</div>
         <div id="qaLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
         <div style="display:flex; gap:9px; align-items:flex-end; margin-top:14px">
-          <input id="qaInput" aria-label="向 AgentHub 提问" placeholder="例如：审计在哪里看？" ${QA_BUSY?'readonly':''} style="flex:1; padding:11px 13px; border-radius:10px; border:1px solid var(--border-2); background:var(--bg-container); color:var(--text); font:inherit" />
-          <button class="btn btn-primary btn-sm" data-send ${QA_BUSY?'disabled':''}>${QA_BUSY?'回答中…':'发送'}</button>
-          <button class="btn btn-ghost btn-sm" data-clear ${QA_BUSY?'disabled':''}>清空</button>
+          <input id="qaInput" aria-label="向 AgentHub 提问" placeholder="${STATIC_PREVIEW?'静态预览模式：在线问答需部署 Functions':'例如：审计在哪里看？'}" ${STATIC_PREVIEW?'disabled':''} ${QA_BUSY?'readonly':''} style="flex:1; padding:11px 13px; border-radius:10px; border:1px solid var(--border-2); background:var(--bg-container); color:var(--text); font:inherit" />
+          <button class="btn btn-primary btn-sm" data-send ${locked?'disabled':''}>${STATIC_PREVIEW?'未接入':QA_BUSY?'回答中…':'发送'}</button>
+          <button class="btn btn-ghost btn-sm" data-clear ${locked?'disabled':''}>清空</button>
         </div>
-        <div class="notice" style="margin-top:12px">本问答由云端 Agent 实时生成，仅基于公开介绍内容与平台使用文档；不接入业务知识库、业务工具或真实会话。请勿输入公司资料、账号密钥或个人敏感信息，内容会发送到云端模型。</div>
+        ${qaNotice}
       </div>
     </div>
-    <div class="terminal">
-      <div class="term ok"><b>✅ Success</b>拿到平台使用答案，回答由云端 Agent 实时生成</div>
-      <div class="term err"><b>❌ Error</b>服务不可用 → 明确报错并保留你的提问；收到业务数据 → Agent 拒绝处理</div>
-      <div class="term ab"><b>↩ Abandon</b>关闭页面即清上下文，会话内历史不持久化</div>
-    </div>
+    ${qaTerminal}
   </div>`;
   $$("[data-q]").forEach(b=>b.addEventListener("click",()=>qaAsk(b.dataset.q)));
   const send=()=>qaAsk($("#qaInput").value);
