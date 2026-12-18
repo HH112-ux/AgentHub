@@ -24,7 +24,7 @@
         <springdoc.version>3.1.1</springdoc.version>
 
         <!-- MCP 官方 Java SDK 版本：与 AgentScope 2.0.4 传递的版本保持一致（移除 spring-ai 后统一到 0.17.2） -->
-        <mcp-sdk.version>0.17.2</mcp-sdk.version>
+        <mcp-sdk.version>2.2.1</mcp-sdk.version>
 
         <!-- 数据访问与持久化相关依赖版本 -->
         <mybatis.version>3.5.19</mybatis.version>
