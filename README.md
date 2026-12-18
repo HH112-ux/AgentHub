@@ -21,6 +21,57 @@ AgentHub 是一套**可运营、可审计、可控、可评测**的企业级智�
 - **治理与审计**：输入 / 输出 / 工具结果 / 知识库入库 / MCP 出口全链路过审，六类审计留痕。
 - **双数据库脚本**：PostgreSQL 与 MySQL DDL、种子、菜单脚本保持一致且幂等。
 
+## 架构概览
+
+```mermaid
+flowchart TB
+    subgraph CLIENT["接入层"]
+        WEB["Web 工作台与对话工作台<br/>Vue 3 · TypeScript · SSE 流式"]
+        CHANNEL["多渠道接入<br/>飞书 / 企微 / 钉钉 / GitHub"]
+        MCPOUT["MCP 出口<br/>对外暴露工具与能力"]
+    end
+
+    NGINX["Nginx<br/>同源静态前端 + /prod-api 反向代理"]
+
+    subgraph CORE["ruoyi-admin · Java 21 / Spring Boot 4.1 单进程多模块"]
+        GUARD["鉴权与接入<br/>Sa-Token · RSA 接口加解密 · 渠道验签"]
+        HUB["入口智能体<br/>意图判定 · 专家路由 · 计划模式 · 子智能体委派"]
+        EXPERT["领域专家<br/>在授权范围内调用工具、知识库与技能"]
+        SKILL["能力层<br/>业务工具 · MCP 客户端 · RAG 知识库<br/>技能仓库 · 长期记忆 · 模型网关"]
+        GOV["治理层<br/>三层权限 · 安全护栏 · 人工审批 HITL<br/>六类审计留痕 · 配额与降级"]
+    end
+
+    subgraph DATA["数据与存储"]
+        DB[("PostgreSQL 14 / MySQL 8<br/>业务数据 + 审计")]
+        REDIS[("Redis 7<br/>会话状态 · 锁 · 缓存")]
+        MILVUS[("Milvus<br/>向量 + BM25 检索")]
+        MINIO[("MinIO<br/>附件与文档原文")]
+        ETCD[("etcd<br/>Milvus 元数据")]
+    end
+
+    LLM["模型供应商<br/>对话 / 向量 / 重排"]
+
+    WEB --> NGINX --> GUARD
+    CHANNEL --> GUARD
+    MCPOUT --> GUARD
+    GUARD --> HUB --> EXPERT --> SKILL
+    GOV -.-> HUB
+    GOV -.-> EXPERT
+    GOV -.-> SKILL
+    SKILL --> LLM
+    SKILL --> DB
+    SKILL --> REDIS
+    SKILL --> MILVUS
+    SKILL --> MINIO
+    HUB --> DB
+    HUB --> REDIS
+    MILVUS --> ETCD
+```
+
+- **Hub-and-Spoke 编排**：入口智能体「小Z」负责意图判定与专家路由，领域专家按授权调用工具、知识库和技能；重要写操作经人工审批后执行。
+- **全链路过审**：输入、输出、工具结果、知识库入库与 MCP 出口均经过治理层，安全护栏覆盖敏感词、PII 与注入防护，六类审计留痕贯穿执行过程。
+- **双栈数据层**：PostgreSQL 与 MySQL 两套脚本与部署栈保持一致；生产口径以 PostgreSQL 栈为准，MySQL 为对照栈。
+
 ## 技术栈
 
 | 层 | 技术 |
