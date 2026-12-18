@@ -1,5 +1,13 @@
 # AgentHub
 
+[![CI](https://github.com/HH112-ux/AgentHub/actions/workflows/ci.yml/badge.svg)](https://github.com/HH112-ux/AgentHub/actions/workflows/ci.yml)
+[![Intro site](https://github.com/HH112-ux/AgentHub/actions/workflows/pages.yml/badge.svg)](https://hh112-ux.github.io/AgentHub/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+[![AgentHub 产品介绍页](docs/assets/agenthub-overview.png)](https://hh112-ux.github.io/AgentHub/)
+
+> [打开 AgentHub 产品介绍页](https://hh112-ux.github.io/AgentHub/)：GitHub Pages 承载静态产品介绍与流程演示。在线体验问答需要部署 `code/intro-site/functions` 对应的 Qoder Sites Function，不包含在静态页部署中。
+
 AgentHub 是一套**可运营、可审计、可控、可评测**的企业级智能业务运行平台。项目在成熟开源中后台底座 [RuoYi-Vue-Plus](https://gitee.com/dromara/RuoYi-Vue-Plus) 之上，以 **AgentScope Java 2.0.4** 为智能体内核，采用 Hub-and-Spoke 编排：入口智能体负责意图判定与专家路由，领域专家在授权范围内调用工具、知识库和技能完成作业，重要写操作由人工确认并全程留痕。
 
 真实系统采用 **Java 21 / Spring Boot / Vue 3**，部署在云服务器上，由 Nginx 同源提供前端静态产物与 API。仓库中的 `code/intro-site` 是独立的单文件产品介绍页，用于公开介绍与体验，不承载真实业务页面，也不接触业务数据。
