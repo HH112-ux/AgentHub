@@ -45,7 +45,7 @@
         <agentscope.version>2.0.4</agentscope.version>
         <!-- victools JSON Schema：AgentScope core 2.0.4 依赖 4.38.0（其工具参数 schema 生成走该版本 API）。
              已移除 spring-ai，不再有与 5.x 的版本冲突；此处显式钉版以固定行为、避免后续被其它依赖抬版。 -->
-        <victools.version>4.38.0</victools.version>
+        <victools.version>5.0.0</victools.version>
         <!-- 飞书官方 Java SDK：飞书「长连接（WebSocket）接收事件」是 SDK 独有能力（AgentScope 渠道扩展未提供），
              故 的飞书渠道在「无公网 IP」场景需要它；SDK 自带 shaded protobuf / okhttp，
              与项目既有 protobuf-java 4.35.1 隔离，不产生版本冲突。 -->
